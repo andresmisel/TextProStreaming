@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "Cliente": {
+      "title": "Cliente",
+      "description": "Información del cliente",
+      "type": "object",
+      "properties": {
+        "nombre": { "type": "string", "description": "Nombre completo del cliente" },
+        "whatsapp": { "type": "string", "description": "Número de WhatsApp en formato internacional" },
+        "fecha_creacion": { "type": "string", "format": "date-time", "description": "Fecha de registro" }
+      },
+      "required": ["nombre", "whatsapp", "fecha_creacion"]
+    },
+    "Suscripcion": {
+      "title": "Suscripción",
+      "description": "Detalles de la suscripción de un servicio",
+      "type": "object",
+      "properties": {
+        "cliente_id": { "type": "string", "description": "ID del cliente" },
+        "servicio_id": { "type": "string", "description": "ID del servicio en el catálogo" },
+        "servicio_nombre": { "type": "string", "description": "Nombre del servicio (desnormalizado para visualización rápida)" },
+        "perfil_nombre": { "type": "string", "description": "Nombre del perfil asignado" },
+        "pin_acceso": { "type": "string", "description": "PIN de acceso al perfil" },
+        "fecha_inicio": { "type": "string", "format": "date-time", "description": "Fecha de inicio" },
+        "fecha_vencimiento": { "type": "string", "format": "date-time", "description": "Fecha de vencimiento" },
+        "precio_venta": { "type": "number", "description": "Precio cobrado al cliente" },
+        "costo_proveedor": { "type": "number", "description": "Costo pagado al proveedor" }
+      },
+      "required": ["cliente_id", "servicio_id", "fecha_inicio", "fecha_vencimiento"]
+    },
+    "ServicioCatalogo": {
+      "title": "Servicio del Catálogo",
+      "description": "Servicios disponibles para la venta",
+      "type": "object",
+      "properties": {
+        "nombre": { "type": "string", "description": "Nombre del servicio (ej. N*tflix)" },
+        "simbolo": { "type": "string", "description": "Emoji o nombre de icono Lucide" },
+        "color": { "type": "string", "description": "Color hexadecimal asociado" },
+        "precio": { "type": "number", "description": "Precio base sugerido" }
+      },
+      "required": ["nombre", "simbolo", "color", "precio"]
+    }
+  },
+  "firestore": {
+    "clientes": {
+      "schema": "Cliente",
+      "description": "Colección de clientes"
+    },
+    "suscripciones": {
+      "schema": "Suscripcion",
+      "description": "Colección de suscripciones activas"
+    },
+    "catalogo": {
+      "schema": "ServicioCatalogo",
+      "description": "Catálogo público de servicios"
+    }
+  }
+}

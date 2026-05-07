@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      // For this specific app, we restrict admin access to the owner's email
+      return isSignedIn() && request.auth.token.email == "andresmisel@gmail.com";
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Catalog: Public read, write allowed for management
+    match /catalogo/{servicioId} {
+      allow read, write: if true;
+    }
+
+    // Clientes: Management
+    match /clientes/{clienteId} {
+      allow read, write: if true;
+    }
+
+    // Suscripciones: Management
+    match /suscripciones/{suscripcionId} {
+      allow read, write: if true;
+    }
+  }
+}
